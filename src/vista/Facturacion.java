@@ -1,0 +1,353 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ */
+package vista;
+
+import java.awt.Color;
+import java.awt.Font;
+import javax.swing.*;
+public class Facturacion extends javax.swing.JFrame {
+
+    /**
+     * Creates new form Facturacion
+     */
+    public Facturacion() {
+        crearInterfaz();
+    }
+ private void crearInterfaz(){
+
+
+        setTitle("Fidecompro - Facturación");
+        setSize(1000,650);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(javax.swing.JFrame.DISPOSE_ON_CLOSE);
+
+
+
+        JPanel panel = new JPanel();
+        panel.setLayout(null);
+        panel.setBackground(Color.WHITE);
+
+
+
+        JLabel titulo = new JLabel("GESTIÓN DE FACTURACIÓN");
+
+        titulo.setFont(new Font("Arial", Font.BOLD, 24));
+        titulo.setBounds(330,20,350,40);
+
+        panel.add(titulo);
+
+
+
+
+        // DATOS FACTURA
+
+        JLabel lblFactura = new JLabel("N° Factura:");
+
+        lblFactura.setBounds(50,90,100,25);
+
+        panel.add(lblFactura);
+
+
+        JTextField txtFactura = new JTextField();
+
+        txtFactura.setBounds(150,90,150,25);
+
+        panel.add(txtFactura);
+
+
+
+
+        JLabel lblFecha = new JLabel("Fecha:");
+
+        lblFecha.setBounds(350,90,100,25);
+
+        panel.add(lblFecha);
+
+
+        JTextField txtFecha = new JTextField();
+
+        txtFecha.setBounds(430,90,150,25);
+
+        panel.add(txtFecha);
+
+
+
+
+        JLabel lblCliente = new JLabel("Cliente:");
+
+        lblCliente.setBounds(650,90,100,25);
+
+        panel.add(lblCliente);
+
+
+        JTextField txtCliente = new JTextField();
+
+        txtCliente.setBounds(720,90,200,25);
+
+        panel.add(txtCliente);
+
+
+
+
+
+        // PRODUCTOS
+
+        JLabel tituloProducto = new JLabel("Detalle de Productos");
+
+        tituloProducto.setFont(new Font("Arial",Font.BOLD,16));
+
+        tituloProducto.setBounds(50,150,250,30);
+
+        panel.add(tituloProducto);
+
+
+
+
+
+        JLabel lblProducto = new JLabel("Producto:");
+
+        lblProducto.setBounds(50,200,100,25);
+
+        panel.add(lblProducto);
+
+
+
+        JTextField txtProducto = new JTextField();
+
+        txtProducto.setBounds(120,200,180,25);
+
+        panel.add(txtProducto);
+
+
+
+
+        JLabel lblCantidad = new JLabel("Cantidad:");
+
+        lblCantidad.setBounds(330,200,100,25);
+
+        panel.add(lblCantidad);
+
+
+
+        JTextField txtCantidad = new JTextField();
+
+        txtCantidad.setBounds(400,200,100,25);
+
+        panel.add(txtCantidad);
+
+
+
+
+        JLabel lblPrecio = new JLabel("Precio:");
+
+        lblPrecio.setBounds(540,200,100,25);
+
+        panel.add(lblPrecio);
+
+
+
+        JTextField txtPrecio = new JTextField();
+
+        txtPrecio.setBounds(600,200,120,25);
+
+        panel.add(txtPrecio);
+
+
+
+
+
+        JButton btnAgregar = new JButton("Agregar");
+
+        btnAgregar.setBounds(760,200,120,30);
+
+        panel.add(btnAgregar);
+
+
+
+
+
+
+
+        // TABLA DETALLE
+
+
+        String columnas[] = {
+
+            "Código",
+            "Producto",
+            "Cantidad",
+            "Precio",
+            "Subtotal"
+
+        };
+
+
+        String datos[][] = {};
+
+
+
+        JTable tabla = new JTable(datos,columnas);
+
+
+
+        JScrollPane scroll = new JScrollPane(tabla);
+
+        scroll.setBounds(50,270,830,180);
+
+
+        panel.add(scroll);
+
+
+
+
+
+
+        // TOTALES
+
+
+        JLabel lblSubtotal = new JLabel("Subtotal:");
+
+        lblSubtotal.setBounds(650,480,100,25);
+
+        panel.add(lblSubtotal);
+
+
+
+        JLabel subtotal = new JLabel("₡0");
+
+        subtotal.setBounds(760,480,100,25);
+
+        panel.add(subtotal);
+
+
+
+
+
+        JLabel lblImpuesto = new JLabel("Impuesto:");
+
+        lblImpuesto.setBounds(650,510,100,25);
+
+        panel.add(lblImpuesto);
+
+
+
+        JLabel impuesto = new JLabel("₡0");
+
+        impuesto.setBounds(760,510,100,25);
+
+        panel.add(impuesto);
+
+
+
+
+
+        JLabel lblTotal = new JLabel("TOTAL:");
+
+        lblTotal.setFont(new Font("Arial",Font.BOLD,16));
+
+        lblTotal.setBounds(650,540,100,25);
+
+        panel.add(lblTotal);
+
+
+
+        JLabel total = new JLabel("₡0");
+
+        total.setFont(new Font("Arial",Font.BOLD,16));
+
+        total.setBounds(760,540,100,25);
+
+        panel.add(total);
+
+
+
+
+
+
+
+        JButton btnGenerar = new JButton("Generar Factura");
+
+        btnGenerar.setBounds(50,500,150,40);
+
+        panel.add(btnGenerar);
+
+
+
+
+        JButton btnLimpiar = new JButton("Limpiar");
+
+        btnLimpiar.setBounds(220,500,120,40);
+
+        panel.add(btnLimpiar);
+
+
+
+
+        add(panel);
+
+    }
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 400, Short.MAX_VALUE)
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 300, Short.MAX_VALUE)
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ClassNotFoundException ex) {
+            java.util.logging.Logger.getLogger(Facturacion.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (InstantiationException ex) {
+            java.util.logging.Logger.getLogger(Facturacion.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (IllegalAccessException ex) {
+            java.util.logging.Logger.getLogger(Facturacion.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
+            java.util.logging.Logger.getLogger(Facturacion.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                new Facturacion().setVisible(true);
+            }
+        });
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    // End of variables declaration//GEN-END:variables
+}

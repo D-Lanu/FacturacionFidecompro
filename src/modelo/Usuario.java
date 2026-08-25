@@ -1,25 +1,60 @@
-
 package modelo;
 
-public class Usuario extends Persona {
+import java.io.Serializable;
+
+public class Usuario implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
     private int idUsuario;
-    private String usuario;
-    private String contraseña;
+    private String nombreUsuario;
+    private String contrasena;
     private String rol;
 
     public Usuario() {
     }
 
-    public Usuario(int idUsuario, String usuario, String contraseña, String rol,
-            String nombre, String apellidos, String telefono) {
-
-        super(nombre, apellidos, telefono);
+    public Usuario(
+            int idUsuario,
+            String nombreUsuario,
+            String contrasena,
+            String rol) {
 
         this.idUsuario = idUsuario;
-        this.usuario = usuario;
-        this.contraseña = contraseña;
+        this.nombreUsuario = nombreUsuario;
+        this.contrasena = contrasena;
         this.rol = rol;
     }
 
-    // Generar Getters y Setters
+    public int getIdUsuario() {
+        return idUsuario;
+    }
+
+    public void setIdUsuario(int idUsuario) {
+        this.idUsuario = idUsuario;
+    }
+
+    public String getNombreUsuario() {
+        return nombreUsuario;
+    }
+
+    public void setNombreUsuario(String nombreUsuario) {
+        this.nombreUsuario = nombreUsuario;
+    }
+
+    public String getContrasena() {
+        return contrasena;
+    }
+
+    public void setContrasena(String contrasena) {
+        this.contrasena = contrasena;
+    }
+
+    public String getRol() {
+        return rol;
+    }
+
+    public void setRol(String rol) {
+        this.rol = rol;
+    }
 }

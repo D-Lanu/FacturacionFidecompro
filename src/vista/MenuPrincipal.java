@@ -1,48 +1,109 @@
-
 package vista;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.net.Socket;
 import javax.swing.*;
+import modelo.Usuario;
 
 public class MenuPrincipal extends javax.swing.JFrame {
+
+    private Usuario usuarioActual;
 
     public MenuPrincipal() {
         crearInterfaz();
     }
 
+    public MenuPrincipal(Usuario usuario) {
+        this.usuarioActual = usuario;
+        crearInterfaz();
+    }
 
     private void crearInterfaz() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Fidecompro - Menú Principal");
-        setSize(1100,650);
-        setLocationRelativeTo(null);
+        setDefaultCloseOperation(
+                javax.swing.WindowConstants.EXIT_ON_CLOSE
+        );
 
+        setTitle(
+                "Fidecompro - Menú Principal"
+        );
 
-        JPanel principal = new JPanel();
-        principal.setLayout(null);
-        principal.setBackground(Color.WHITE);
+        setSize(
+                1100,
+                650
+        );
 
+        setLocationRelativeTo(
+                null
+        );
 
+        JPanel principal =
+                new JPanel();
 
-        // MENU LATERAL
+        principal.setLayout(
+                null
+        );
 
-        JPanel menu = new JPanel();
-        menu.setBackground(new Color(5,45,90));
-        menu.setBounds(0,0,180,650);
-        menu.setLayout(null);
+        principal.setBackground(
+                Color.WHITE
+        );
 
+        /*
+         * MENÚ LATERAL
+         */
+        JPanel menu =
+                new JPanel();
 
+        menu.setBackground(
+                new Color(
+                        5,
+                        45,
+                        90
+                )
+        );
 
-        JLabel logo = new JLabel("FIDECOMPRO");
-        logo.setForeground(Color.WHITE);
-        logo.setFont(new Font("Arial", Font.BOLD, 16));
-        logo.setBounds(20,30,140,30);
+        menu.setBounds(
+                0,
+                0,
+                180,
+                650
+        );
 
-        menu.add(logo);
+        menu.setLayout(
+                null
+        );
 
+        JLabel logo =
+                new JLabel(
+                        "FIDECOMPRO"
+                );
 
+        logo.setForeground(
+                Color.WHITE
+        );
+
+        logo.setFont(
+                new Font(
+                        "Arial",
+                        Font.BOLD,
+                        16
+                )
+        );
+
+        logo.setBounds(
+                20,
+                30,
+                140,
+                30
+        );
+
+        menu.add(
+                logo
+        );
 
         String[] opciones = {
             "Inicio",
@@ -54,206 +115,551 @@ public class MenuPrincipal extends javax.swing.JFrame {
             "Usuarios"
         };
 
-
         int y = 90;
 
+        for (String op : opciones) {
 
-        for(String op : opciones){
+            JButton btn =
+                    new JButton(
+                            op
+                    );
 
-    JButton btn = new JButton(op);
+            /*
+             * USUARIO NORMAL
+             * NO PUEDE ADMINISTRAR USUARIOS
+             */
+            if (usuarioActual != null
+                    && usuarioActual
+                            .getRol()
+                            .equalsIgnoreCase(
+                                    "Normal"
+                            )
+                    && op.equals(
+                            "Usuarios"
+                    )) {
 
-    btn.setBounds(10,y,160,40);
-    btn.setBackground(new Color(5,45,90));
-    btn.setForeground(Color.WHITE);
-    btn.setFocusPainted(false);
+                btn.setEnabled(
+                        false
+                );
+            }
 
+            btn.setBounds(
+                    10,
+                    y,
+                    160,
+                    40
+            );
 
-    btn.addActionListener(e -> {
+            btn.setBackground(
+                    new Color(
+                            5,
+                            45,
+                            90
+                    )
+            );
 
-        switch(op){
+            btn.setForeground(
+                    Color.WHITE
+            );
 
-            case "Clientes":
-                new Clientes().setVisible(true);
-                break;
+            btn.setFocusPainted(
+                    false
+            );
 
-            case "Productos":
-                new Productos().setVisible(true);
-                break;
+            btn.addActionListener(
+                    e -> {
 
-            case "Facturación":
-                new Facturacion().setVisible(true);
-                break;
+                switch (op) {
 
-            case "Inventario":
-                new Inventario().setVisible(true);
-                break;
+                    case "Clientes":
 
-            case "Reportes":
-                new Reportes().setVisible(true);
-                break;
+                        new Clientes()
+                                .setVisible(
+                                        true
+                                );
 
-            case "Usuarios":
-                new Usuarios().setVisible(true);
-                break;
+                        break;
 
+                    case "Productos":
+
+                        new Productos(
+                                usuarioActual
+                        ).setVisible(
+                                true
+                        );
+
+                        break;
+
+                    case "Facturación":
+
+                        new Facturacion()
+                                .setVisible(
+                                        true
+                                );
+
+                        break;
+
+                    case "Inventario":
+
+                        new Inventario()
+                                .setVisible(
+                                        true
+                                );
+
+                        break;
+
+                    case "Reportes":
+
+                        new Reportes()
+                                .setVisible(
+                                        true
+                                );
+
+                        break;
+
+                    case "Usuarios":
+
+                        new Usuarios()
+                                .setVisible(
+                                        true
+                                );
+
+                        break;
+
+                    default:
+                        break;
+                }
+            });
+
+            menu.add(
+                    btn
+            );
+
+            y += 45;
         }
 
-    });
+        /*
+         * CERRAR SESIÓN
+         */
+        JButton cerrar =
+                new JButton(
+                        "Cerrar Sesión"
+                );
 
+        cerrar.setBounds(
+                10,
+                570,
+                160,
+                40
+        );
 
-    menu.add(btn);
+        cerrar.addActionListener(
+                e -> {
 
-    y += 45;
-}
+            new Login()
+                    .setVisible(
+                            true
+                    );
 
+            dispose();
+        });
 
+        menu.add(
+                cerrar
+        );
 
-        JButton cerrar = new JButton("Cerrar Sesión");
+        principal.add(
+                menu
+        );
 
-        cerrar.setBounds(10,570,160,40);
+        /*
+         * TÍTULO
+         */
+        JLabel titulo =
+                new JLabel(
+                        "INICIO"
+                );
 
-        menu.add(cerrar);
+        titulo.setFont(
+                new Font(
+                        "Arial",
+                        Font.BOLD,
+                        28
+                )
+        );
 
+        titulo.setBounds(
+                230,
+                40,
+                200,
+                40
+        );
 
-        principal.add(menu);
+        principal.add(
+                titulo
+        );
 
+        /*
+         * USUARIO Y ROL
+         */
+        if (usuarioActual != null) {
 
+            JLabel lblUsuario =
+                    new JLabel(
+                            "Usuario: "
+                            + usuarioActual
+                                    .getNombreUsuario()
+                            + " | Rol: "
+                            + usuarioActual
+                                    .getRol()
+                    );
 
+            lblUsuario.setFont(
+                    new Font(
+                            "Arial",
+                            Font.PLAIN,
+                            14
+                    )
+            );
 
-        // TITULO
+            lblUsuario.setBounds(
+                    700,
+                    45,
+                    330,
+                    30
+            );
 
-        JLabel titulo = new JLabel("INICIO");
+            principal.add(
+                    lblUsuario
+            );
+        }
 
-        titulo.setFont(new Font("Arial", Font.BOLD, 24));
+        /*
+         * BIENVENIDA
+         */
+        JLabel bienvenida =
+                new JLabel(
+                        "Bienvenido al Sistema de Facturación Fidecompro"
+                );
 
-        titulo.setBounds(220,40,200,40);
+        bienvenida.setFont(
+                new Font(
+                        "Arial",
+                        Font.BOLD,
+                        22
+                )
+        );
 
-        principal.add(titulo);
+        bienvenida.setBounds(
+                280,
+                120,
+                600,
+                35
+        );
 
+        principal.add(
+                bienvenida
+        );
 
+        JLabel mensaje =
+                new JLabel(
+                        "Resumen general del sistema"
+                );
 
+        mensaje.setFont(
+                new Font(
+                        "Arial",
+                        Font.PLAIN,
+                        16
+                )
+        );
 
-        // TARJETAS
+        mensaje.setBounds(
+                430,
+                160,
+                300,
+                30
+        );
 
-        JPanel tarjetas = new JPanel();
+        principal.add(
+                mensaje
+        );
 
-        tarjetas.setLayout(null);
-        tarjetas.setBackground(Color.WHITE);
-        tarjetas.setBounds(220,100,800,100);
+        /*
+         * TARJETAS DE RESUMEN
+         */
+        JLabel lblClientes =
+                crearResumen(
+                        "Clientes registrados",
+                        "0",
+                        250,
+                        240
+                );
 
+        JLabel lblUsuarios =
+                crearResumen(
+                        "Usuarios registrados",
+                        "0",
+                        600,
+                        240
+                );
 
+        JLabel lblProductos =
+                crearResumen(
+                        "Productos registrados",
+                        "0",
+                        250,
+                        360
+                );
 
-        tarjetas.add(crearTarjeta("Clientes","128",0));
-        tarjetas.add(crearTarjeta("Productos","256",200));
-        tarjetas.add(crearTarjeta("Facturas","58",400));
-        tarjetas.add(crearTarjeta("Ingresos","₡1,250,000",600));
+        JLabel lblFacturas =
+                crearResumen(
+                        "Facturas generadas",
+                        "0",
+                        600,
+                        360
+                );
 
+        principal.add(
+                lblClientes.getParent()
+        );
 
+        principal.add(
+                lblUsuarios.getParent()
+        );
 
-        principal.add(tarjetas);
+        principal.add(
+                lblProductos.getParent()
+        );
 
+        principal.add(
+                lblFacturas.getParent()
+        );
 
+        /*
+         * NOTA
+         */
+        JLabel nota =
+                new JLabel(
+                        "Utilice el menú lateral para acceder a las diferentes funciones del sistema."
+                );
 
+        nota.setFont(
+                new Font(
+                        "Arial",
+                        Font.ITALIC,
+                        14
+                )
+        );
 
-        // TABLA
+        nota.setBounds(
+                300,
+                520,
+                600,
+                30
+        );
 
-        String datos[][] = {
+        principal.add(
+                nota
+        );
 
-            {"FAC-00058","25/05/2024","Maria Gonzalez","₡125000","Pagada"},
-            {"FAC-00057","24/05/2024","Ferreteria El Martillo","₡320000","Pagada"},
-            {"FAC-00056","23/05/2024","Distribuidora CR","₡85500","Pendiente"}
+        add(
+                principal
+        );
 
-        };
-
-
-        String columnas[] = {
-
-            "Número",
-            "Fecha",
-            "Cliente",
-            "Total",
-            "Estado"
-
-        };
-
-
-
-        JTable tabla = new JTable(datos,columnas);
-
-
-        JScrollPane scroll = new JScrollPane(tabla);
-
-
-        scroll.setBounds(220,250,800,250);
-
-
-        principal.add(scroll);
-
-
-
-        add(principal);
-
+        /*
+         * CARGAR LOS DATOS REALES
+         */
+        cargarResumen(
+                lblClientes,
+                lblUsuarios,
+                lblProductos,
+                lblFacturas
+        );
     }
 
+    /*
+     * CREAR TARJETA DE RESUMEN
+     */
+    private JLabel crearResumen(
+            String titulo,
+            String valor,
+            int x,
+            int y) {
 
+        JPanel panel =
+                new JPanel();
 
+        panel.setLayout(
+                null
+        );
 
-    private JPanel crearTarjeta(String nombre,String valor,int x){
+        panel.setBackground(
+                Color.WHITE
+        );
 
+        panel.setBorder(
+                BorderFactory
+                        .createLineBorder(
+                                Color.LIGHT_GRAY
+                        )
+        );
 
-        JPanel panel = new JPanel();
+        panel.setBounds(
+                x,
+                y,
+                280,
+                90
+        );
 
+        JLabel lblTitulo =
+                new JLabel(
+                        titulo
+                );
 
-        panel.setLayout(null);
+        lblTitulo.setFont(
+                new Font(
+                        "Arial",
+                        Font.PLAIN,
+                        15
+                )
+        );
 
-        panel.setBackground(Color.WHITE);
+        lblTitulo.setBounds(
+                20,
+                15,
+                220,
+                20
+        );
 
-        panel.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY));
+        panel.add(
+                lblTitulo
+        );
 
+        JLabel lblValor =
+                new JLabel(
+                        valor
+                );
 
-        panel.setBounds(x,0,180,90);
+        lblValor.setFont(
+                new Font(
+                        "Arial",
+                        Font.BOLD,
+                        26
+                )
+        );
 
+        lblValor.setBounds(
+                20,
+                45,
+                200,
+                30
+        );
 
+        panel.add(
+                lblValor
+        );
 
-
-        JLabel titulo = new JLabel(nombre);
-
-        titulo.setBounds(20,15,150,20);
-
-
-
-
-        JLabel dato = new JLabel(valor);
-
-        dato.setFont(new Font("Arial",Font.BOLD,18));
-
-        dato.setBounds(20,45,150,25);
-
-
-
-
-        panel.add(titulo);
-
-        panel.add(dato);
-
-
-
-        return panel;
-
+        return lblValor;
     }
 
+    /*
+     * CONSULTAR RESUMEN
+     */
+    private void cargarResumen(
+            JLabel lblClientes,
+            JLabel lblUsuarios,
+            JLabel lblProductos,
+            JLabel lblFacturas) {
 
+        try {
 
+            Socket socket =
+                    new Socket(
+                            "localhost",
+                            5000
+                    );
 
+            ObjectOutputStream salida =
+                    new ObjectOutputStream(
+                            socket
+                                    .getOutputStream()
+                    );
 
-    public static void main(String args[]) {
+            salida.writeObject(
+                    "CONSULTAR_RESUMEN"
+            );
 
+            salida.flush();
 
-        MenuPrincipal ventana = new MenuPrincipal();
+            ObjectInputStream entrada =
+                    new ObjectInputStream(
+                            socket
+                                    .getInputStream()
+                    );
 
-        ventana.setVisible(true);
+            int cantidadClientes =
+                    (Integer)
+                    entrada.readObject();
 
+            int cantidadUsuarios =
+                    (Integer)
+                    entrada.readObject();
 
+            int cantidadProductos =
+                    (Integer)
+                    entrada.readObject();
+
+            int cantidadFacturas =
+                    (Integer)
+                    entrada.readObject();
+
+            lblClientes.setText(
+                    String.valueOf(
+                            cantidadClientes
+                    )
+            );
+
+            lblUsuarios.setText(
+                    String.valueOf(
+                            cantidadUsuarios
+                    )
+            );
+
+            lblProductos.setText(
+                    String.valueOf(
+                            cantidadProductos
+                    )
+            );
+
+            lblFacturas.setText(
+                    String.valueOf(
+                            cantidadFacturas
+                    )
+            );
+
+            entrada.close();
+            salida.close();
+            socket.close();
+
+        } catch (IOException
+                | ClassNotFoundException ex) {
+
+            System.out.println(
+                    "No fue posible cargar el resumen: "
+                    + ex.getMessage()
+            );
+        }
     }
 
+    public static void main(
+            String args[]) {
+
+        MenuPrincipal ventana =
+                new MenuPrincipal();
+
+        ventana.setVisible(
+                true
+        );
+    }
 }

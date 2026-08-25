@@ -2,3 +2,5 @@
 /dist/
 /nbproject/private/
 *.class
+Factura_*.txt
+FAC-*.txt

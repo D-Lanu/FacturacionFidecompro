@@ -1,22 +1,31 @@
 package modelo;
 
 import interfaces.Operaciones;
+import java.io.Serializable;
 
-public class Producto implements Operaciones {
+public class Producto implements Operaciones, Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private int idProducto;
     private String nombre;
-    private String descripcion;
+    private String categoria;
     private double precio;
     private int cantidadStock;
 
     public Producto() {
     }
 
-    public Producto(int idProducto, String nombre, String descripcion, double precio, int cantidadStock) {
+    public Producto(
+            int idProducto,
+            String nombre,
+            String categoria,
+            double precio,
+            int cantidadStock) {
+
         this.idProducto = idProducto;
         this.nombre = nombre;
-        this.descripcion = descripcion;
+        this.categoria = categoria;
         this.precio = precio;
         this.cantidadStock = cantidadStock;
     }
@@ -37,12 +46,12 @@ public class Producto implements Operaciones {
         this.nombre = nombre;
     }
 
-    public String getDescripcion() {
-        return descripcion;
+    public String getCategoria() {
+        return categoria;
     }
 
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
+    public void setCategoria(String categoria) {
+        this.categoria = categoria;
     }
 
     public double getPrecio() {

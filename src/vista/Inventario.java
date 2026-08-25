@@ -1,214 +1,214 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package vista;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.net.Socket;
+import java.util.ArrayList;
 import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import modelo.Producto;
 
 public class Inventario extends javax.swing.JFrame {
 
-   
     public Inventario() {
         crearInterfaz();
     }
-private void crearInterfaz(){
 
+    private void crearInterfaz() {
 
         setTitle("Fidecompro - Inventario");
-        setSize(900,600);
+        setSize(900, 550);
         setLocationRelativeTo(null);
-        setDefaultCloseOperation(javax.swing.JFrame.DISPOSE_ON_CLOSE);
-
-
+        setDefaultCloseOperation(
+                javax.swing.JFrame.DISPOSE_ON_CLOSE
+        );
 
         JPanel panel = new JPanel();
         panel.setLayout(null);
         panel.setBackground(Color.WHITE);
 
-
-
-
-        JLabel titulo = new JLabel("GESTIÓN DE INVENTARIO");
-
-        titulo.setFont(new Font("Arial", Font.BOLD,24));
-        titulo.setBounds(300,20,350,40);
-
+        // TÍTULO
+        JLabel titulo = new JLabel("CONSULTA DE INVENTARIO");
+        titulo.setFont(
+                new Font(
+                        "Arial",
+                        Font.BOLD,
+                        24
+                )
+        );
+        titulo.setBounds(280, 25, 350, 40);
         panel.add(titulo);
 
-
-
-
-        JLabel lblCodigo = new JLabel("Código:");
-
-        lblCodigo.setBounds(50,90,100,25);
-
-        panel.add(lblCodigo);
-
-
-
-        JTextField txtCodigo = new JTextField();
-
-        txtCodigo.setBounds(150,90,200,25);
-
-        panel.add(txtCodigo);
-
-
-
-
-
-        JLabel lblProducto = new JLabel("Producto:");
-
-        lblProducto.setBounds(50,130,100,25);
-
-        panel.add(lblProducto);
-
-
-
-        JTextField txtProducto = new JTextField();
-
-        txtProducto.setBounds(150,130,200,25);
-
-        panel.add(txtProducto);
-
-
-
-
-
-        JLabel lblCategoria = new JLabel("Categoría:");
-
-        lblCategoria.setBounds(400,90,100,25);
-
-        panel.add(lblCategoria);
-
-
-
-        JTextField txtCategoria = new JTextField();
-
-        txtCategoria.setBounds(500,90,200,25);
-
-        panel.add(txtCategoria);
-
-
-
-
-
-        JLabel lblStock = new JLabel("Stock:");
-
-        lblStock.setBounds(400,130,100,25);
-
-        panel.add(lblStock);
-
-
-
-        JTextField txtStock = new JTextField();
-
-        txtStock.setBounds(500,130,200,25);
-
-        panel.add(txtStock);
-
-
-
-
-
-        JLabel lblMinimo = new JLabel("Stock mínimo:");
-
-        lblMinimo.setBounds(50,170,100,25);
-
-        panel.add(lblMinimo);
-
-
-
-        JTextField txtMinimo = new JTextField();
-
-        txtMinimo.setBounds(150,170,200,25);
-
-        panel.add(txtMinimo);
-
-
-
-
-
-
-        JButton btnEntrada = new JButton("Registrar Entrada");
-
-        btnEntrada.setBounds(150,230,150,35);
-
-        panel.add(btnEntrada);
-
-
-
-
-
-        JButton btnActualizar = new JButton("Actualizar Stock");
-
-        btnActualizar.setBounds(320,230,150,35);
-
-        panel.add(btnActualizar);
-
-
-
-
-
-        JButton btnEliminar = new JButton("Eliminar");
-
-        btnEliminar.setBounds(490,230,120,35);
-
-        panel.add(btnEliminar);
-
-
-
-
-
-        JButton btnLimpiar = new JButton("Limpiar");
-
-        btnLimpiar.setBounds(630,230,120,35);
-
-        panel.add(btnLimpiar);
-
-
-
-
-
-
-
-        String columnas[] = {
-
-            "Código",
-            "Producto",
-            "Categoría",
-            "Stock",
-            "Estado"
-
+        /*
+         * TABLA DE INVENTARIO
+         */
+        DefaultTableModel modeloTabla =
+                new DefaultTableModel(
+                        new Object[]{
+                            "Código",
+                            "Producto",
+                            "Categoría",
+                            "Cantidad",
+                            "Estado"
+                        },
+                        0
+                ) {
+
+            @Override
+            public boolean isCellEditable(
+                    int row,
+                    int column) {
+
+                return false;
+            }
         };
 
+        JTable tablaInventario =
+                new JTable(modeloTabla);
 
+        JScrollPane scroll =
+                new JScrollPane(
+                        tablaInventario
+                );
 
-        String datos[][] = {};
-
-
-
-        JTable tabla = new JTable(datos,columnas);
-
-
-
-        JScrollPane scroll = new JScrollPane(tabla);
-
-
-        scroll.setBounds(50,320,780,180);
-
+        scroll.setBounds(
+                50,
+                100,
+                790,
+                300
+        );
 
         panel.add(scroll);
 
+        /*
+         * BOTÓN ACTUALIZAR
+         */
+        JButton btnActualizar =
+                new JButton("Actualizar");
 
+        btnActualizar.setBounds(
+                380,
+                430,
+                130,
+                35
+        );
 
+        panel.add(btnActualizar);
+
+        btnActualizar.addActionListener(
+                e -> {
+
+            cargarInventario(
+                    modeloTabla
+            );
+        });
 
         add(panel);
 
+        /*
+         * Cargar inventario al abrir
+         * la ventana.
+         */
+        cargarInventario(
+                modeloTabla
+        );
     }
 
+    /*
+     * CONSULTAR PRODUCTOS Y MOSTRAR
+     * DISPONIBILIDAD EN INVENTARIO
+     */
+    private void cargarInventario(
+            DefaultTableModel modeloTabla) {
+
+        try {
+
+            Socket socket =
+                    new Socket(
+                            "localhost",
+                            5000
+                    );
+
+            ObjectOutputStream salida =
+                    new ObjectOutputStream(
+                            socket.getOutputStream()
+                    );
+
+            /*
+             * Reutilizamos la misma operación
+             * que utiliza Productos.java.
+             */
+            salida.writeObject(
+                    "CONSULTAR_PRODUCTOS"
+            );
+
+            salida.flush();
+
+            ObjectInputStream entrada =
+                    new ObjectInputStream(
+                            socket.getInputStream()
+                    );
+
+            ArrayList<Producto> productos =
+                    (ArrayList<Producto>)
+                    entrada.readObject();
+
+            /*
+             * Limpiar la tabla antes de
+             * cargar los datos nuevamente.
+             */
+            modeloTabla.setRowCount(0);
+
+            for (Producto producto : productos) {
+
+                String estado;
+
+                /*
+                 * Determinar estado según
+                 * la cantidad disponible.
+                 */
+                if (producto.getCantidadStock() == 0) {
+
+                    estado = "Sin stock";
+
+                } else if (
+                        producto.getCantidadStock() <= 5) {
+
+                    estado = "Stock bajo";
+
+                } else {
+
+                    estado = "Disponible";
+                }
+
+                modeloTabla.addRow(
+                        new Object[]{
+                            producto.getIdProducto(),
+                            producto.getNombre(),
+                            producto.getCategoria(),
+                            producto.getCantidadStock(),
+                            estado
+                        }
+                );
+            }
+
+            entrada.close();
+            salida.close();
+            socket.close();
+
+        } catch (IOException
+                | ClassNotFoundException ex) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "No fue posible consultar el inventario.\n"
+                    + "Verifique que el servidor esté iniciado."
+            );
+        }
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
